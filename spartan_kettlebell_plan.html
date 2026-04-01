@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --accent: #e8b84b;
+    --accent2: #c0392b;
+    --text: #f0ede8;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1008 50%, #0a0a0a 100%);
+    padding: 40px 24px 30px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,184,75,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    background: rgba(232,184,75,0.08);
+    border: 1px solid rgba(232,184,75,0.25);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 80px);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 12px 8px;
+    text-align: center;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .section {
+    padding: 28px 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* WEEK SCHEDULE */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .day-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-pill.active, .day-pill:hover {
+    border-color: var(--accent);
+    background: rgba(232,184,75,0.06);
+  }
+
+  .day-pill.rest {
+    opacity: 0.5;
+  }
+
+  .day-pill.rest:hover {
+    border-color: var(--muted);
+    background: var(--card);
+  }
+
+  .day-pill .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+
+  .day-pill .day-type {
+    font-size: 8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .day-pill.active .day-type { color: var(--accent); }
+
+  .day-pill .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin: 5px auto 0;
+  }
+
+  .day-pill.rest .dot { background: var(--border); }
+
+  /* WORKOUT CARD */
+  .workout-detail {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .workout-header {
+    background: linear-gradient(90deg, rgba(232,184,75,0.12), transparent);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .workout-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  .workout-meta {
+    display: flex;
+    gap: 12px;
+  }
+
+  .meta-chip {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .meta-chip.highlight { color: var(--accent); border-color: rgba(232,184,75,0.3); }
+
+  .exercise-list { padding: 12px 0; }
+
+  .exercise-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+  }
+
+  .exercise-item:last-child { border-bottom: none; }
+  .exercise-item:hover { background: rgba(232,184,75,0.03); }
+
+  .ex-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--accent);
+    opacity: 0.5;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .ex-info {}
+
+  .ex-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    letter-spacing: 0.3px;
+  }
+
+  .ex-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .ex-muscles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .muscle-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: rgba(192,57,43,0.1);
+    border: 1px solid rgba(192,57,43,0.2);
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  .ex-sets {
+    text-align: right;
+    min-width: 80px;
+  }
+
+  .sets-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .sets-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  /* RULES SECTION */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rule-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .rule-card.red::before { background: var(--accent2); }
+
+  .rule-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .rule-card.red .rule-title { color: var(--accent2); }
+
+  .rule-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PROGRESSION */
+  .prog-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .prog-table th {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(232,184,75,0.04);
+  }
+
+  .prog-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--muted);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .prog-table td:first-child { color: var(--text); font-weight: 600; }
+
+  .prog-table tr:last-child td { border-bottom: none; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    padding: 20px 16px;
+    border-top: 1px solid var(--border);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 500px) {
+    .rules-grid { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Elite Kettlebell Protocol</div>
+  <h1>SPARTAN<br><span>BODY</span></h1>
+  <div class="hero-sub">Full Body Recomposition - 22-25 Min Daily</div>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val">12KG</div>
+      <div class="stat-label">Kettlebell</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">25MIN</div>
+      <div class="stat-label">Max Time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">5/7</div>
+      <div class="stat-label">Days/Week</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">4WK</div>
+      <div class="stat-label">Cycle</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Weekly Schedule</div>
+  <div class="week-grid">
+    <div class="day-pill active" onclick="showDay(0)">
+      <div class="day-name">MON</div>
+      <div class="day-type">Push + Core</div>
+      <div class="dot"></div>
+    </div>
+    <div class="day-pill" onclick="showDay(1)">
+      <div class="day-name">TUE</div>
+      <div class="day-type">Hinge + Pull</div>
+      <div class="dot"></div>
+    </div>
+    <div class="day-pill rest" onclick="showDay(2)">
+      <div class="day-name">WED</div>
+      <div class="day-type">Active Rest</div>
+      <div class="dot"></div>
+    </div>
+    <div class="day-pill" onclick="showDay(3)">
+      <div class="day-name">THU</div>
+      <div class="day-type">Squat + Arms</div>
+      <div class="dot"></div>
+    </div>
+    <div class="day-pill" onclick="showDay(4)">
+      <div class="day-name">FRI</div>
+      <div class="day-type">Full Body</div>
+      <div class="dot"></div>
+    </div>
+    <div class="day-pill" onclick="showDay(5)">
+      <div class="day-name">SAT</div>
+      <div class="day-type">Burn + Abs</div>
+      <div class="dot"></div>
+    </div>
+    <div class="day-pill rest" onclick="showDay(6)">
+      <div class="day-name">SUN</div>
+      <div class="day-type">Full Rest</div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <div class="workout-detail" id="workout-display"></div>
+</div>
+
+<div class="section">
+  <div class="section-title">The Laws</div>
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-title">Rest Between Sets</div>
+      <div class="rule-text">Weeks 1-2: 45-60s rest. Weeks 3-4: 30-40s rest. This is how fat burns and conditioning improves.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">Form is King</div>
+      <div class="rule-text">Perfect reps beat sloppy reps every time. Slow down before you speed up. Your joints will thank you at 40.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-title">Protein First</div>
+      <div class="rule-text">Your nutritionist handles food, but make sure you're hitting 1.6-2g protein per kg bodyweight. You need it to build that Spartan frame.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-title">Progressive Overload</div>
+      <div class="rule-text">Add 1 rep per set every week. When all sets feel easy, it's time to order that heavier kettlebell. Non-negotiable.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">Warm Up - 2 Min</div>
+      <div class="rule-text">Arm circles, hip circles, bodyweight squats x10, and 5 light KB halos. Never skip this. Cold muscles are fragile muscles.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">Sleep is Training</div>
+      <div class="rule-text">7-8 hours minimum. Muscle is built when you sleep, not when you train. Crush your sleep to crush your physique.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Progression Map</div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;">
+    <table class="prog-table">
+      <tr>
+        <th>Phase</th>
+        <th>Duration</th>
+        <th>Focus</th>
+        <th>What Changes</th>
+      </tr>
+      <tr>
+        <td>Phase 1</td>
+        <td>Weeks 1-4</td>
+        <td>Build the base, learn the moves</td>
+        <td>Master form, 3 sets per exercise, 45s rest</td>
+      </tr>
+      <tr>
+        <td>Phase 2</td>
+        <td>Weeks 5-8</td>
+        <td>Density and conditioning</td>
+        <td>4 sets, 30s rest, add complex combos</td>
+      </tr>
+      <tr>
+        <td>Phase 3</td>
+        <td>Weeks 9-12</td>
+        <td>Strength endurance, visible muscle</td>
+        <td>EMOM circuits, upgrade to 16kg if possible</td>
+      </tr>
+      <tr>
+        <td>Phase 4</td>
+        <td>Week 13+</td>
+        <td>Spartan mode - full recomposition</td>
+        <td>Heavy swings, weighted carries, double KB if possible</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="footer-note">Built for you. 65kg. 5'1". Age 30. The body you want is 12 weeks away.</div>
+
+<script>
+const workouts = [
+  {
+    title: "MONDAY - PUSH + CORE",
+    time: "22-25 MIN",
+    focus: "Chest, Shoulders, Triceps, Abs",
+    tag: "PUSH DAY",
+    exercises: [
+      { name: "KB Floor Press", desc: "Lie on floor, press KB straight up. Controls range - safer on shoulders.", muscles: ["Chest", "Triceps", "Anterior Delt"], sets: "3x10" },
+      { name: "KB Push Press", desc: "Slight knee dip, drive KB overhead. Builds shoulder width and power.", muscles: ["Shoulders", "Triceps", "Upper Chest"], sets: "3x8" },
+      { name: "KB Halo", desc: "Circle KB around your head. Bulletproofs your shoulders and builds neck stability.", muscles: ["Shoulders", "Upper Back", "Core"], sets: "3x8 each way" },
+      { name: "KB Suitcase Carry + Press", desc: "Walk 10 steps, press overhead. Destroys obliques and builds shoulder stability.", muscles: ["Obliques", "Shoulders", "Core"], sets: "3x10" },
+      { name: "KB Plank Row", desc: "Plank on KB, row one arm up. Best move for abs + back combo.", muscles: ["Abs", "Serratus", "Lats"], sets: "3x8 each side" },
+      { name: "KB Windmill", desc: "Push KB up, hinge to the side. Builds that carved oblique line and shoulder stability.", muscles: ["Obliques", "Glutes", "Shoulders"], sets: "2x6 each side" }
+    ]
+  },
+  {
+    title: "TUESDAY - HINGE + PULL",
+    time: "22-25 MIN",
+    focus: "Back, Hamstrings, Glutes, Biceps",
+    tag: "PULL DAY",
+    exercises: [
+      { name: "KB Deadlift", desc: "Hip hinge to the floor. The foundation of your posterior chain. Keep back flat, drive through heels.", muscles: ["Hamstrings", "Glutes", "Lower Back"], sets: "4x10" },
+      { name: "KB Swing", desc: "The king of fat burning. Hip snap, not a squat. Explosive. This is your conditioning tool.", muscles: ["Glutes", "Hamstrings", "Core", "Shoulders"], sets: "4x15" },
+      { name: "KB Single Arm Row", desc: "Brace a knee on something, row KB to hip. Builds that thick back that looks amazing in a shirt.", muscles: ["Lats", "Rhomboids", "Biceps"], sets: "3x10 each side" },
+      { name: "KB Reverse Curl", desc: "Overhand grip on KB. Underrated for building forearm and brachialis thickness.", muscles: ["Biceps", "Brachialis", "Forearms"], sets: "3x12" },
+      { name: "KB Romanian Deadlift", desc: "Hinge with soft knee, stretch hamstrings. You'll feel this in your glutes for days.", muscles: ["Hamstrings", "Glutes", "Spinal Erectors"], sets: "3x10" }
+    ]
+  },
+  {
+    title: "WEDNESDAY - ACTIVE REST",
+    time: "20 MIN WALK",
+    focus: "Recovery, Mobility, Fat Burn",
+    tag: "REST",
+    exercises: [
+      { name: "20-Minute Brisk Walk", desc: "Not a jog. A purposeful fast walk. This burns fat without stressing your muscles. Non-negotiable.", muscles: ["Full Body", "Mental Reset"], sets: "1 x 20 min" },
+      { name: "Hip Flexor Stretch", desc: "Kneel on one knee, push hips forward. If you sit a lot, this is critical.", muscles: ["Hip Flexors", "Psoas"], sets: "2x40s each" },
+      { name: "Thoracic Spine Rotation", desc: "Sit on knees, rotate upper body. Opens up your chest and back.", muscles: ["T-Spine", "Lats", "Chest"], sets: "2x10 each side" },
+      { name: "Deep Squat Hold", desc: "Just sit in a deep squat for time. Rebuilds ankle and hip mobility.", muscles: ["Hips", "Ankles", "Inner Thighs"], sets: "3x30 sec" }
+    ]
+  },
+  {
+    title: "THURSDAY - SQUAT + ARMS",
+    time: "22-25 MIN",
+    focus: "Quads, Calves, Biceps, Triceps",
+    tag: "LEG + ARMS",
+    exercises: [
+      { name: "KB Goblet Squat", desc: "Hold KB at chest, squat deep. Best squat for beginners. Builds quads, glutes, and forces upright torso.", muscles: ["Quads", "Glutes", "Core"], sets: "4x12" },
+      { name: "KB Reverse Lunge", desc: "Step back, drop the knee. Less knee stress than forward lunge. Hammers the glute medius.", muscles: ["Quads", "Glutes", "Hamstrings"], sets: "3x10 each leg" },
+      { name: "KB Calf Raise", desc: "Hold KB, rise on toes. Slow and controlled. Calves are stubborn - go full range, full squeeze at top.", muscles: ["Calves", "Soleus"], sets: "4x20" },
+      { name: "KB Curl to Press", desc: "Curl then press overhead in one fluid movement. Biceps and shoulders in one killer combo.", muscles: ["Biceps", "Shoulders", "Triceps"], sets: "3x10" },
+      { name: "KB Tricep Extension (Overhead)", desc: "Hold KB overhead with both hands, lower behind head. Best tricep isolation with one KB.", muscles: ["Triceps", "Long Head"], sets: "3x12" }
+    ]
+  },
+  {
+    title: "FRIDAY - FULL BODY CIRCUIT",
+    time: "22-25 MIN",
+    focus: "Everything - Max Calorie Burn",
+    tag: "FULL BODY",
+    exercises: [
+      { name: "KB Clean", desc: "Swing KB up to rack position in one smooth pull. The ultimate full body power move.", muscles: ["Full Body", "Traps", "Forearms"], sets: "3x8 each arm" },
+      { name: "KB Thruster", desc: "Goblet squat straight into overhead press. Quad, glute, shoulder combo. Brutal and effective.", muscles: ["Quads", "Glutes", "Shoulders", "Core"], sets: "3x10" },
+      { name: "KB Single Leg Deadlift", desc: "Balance on one leg, hinge forward. Destroys your balance, builds glutes, protects your knees long-term.", muscles: ["Glutes", "Hamstrings", "Core", "Calves"], sets: "3x8 each leg" },
+      { name: "KB Renegade Row Hold", desc: "Plank on KB for 20 sec. Full tension on abs, chest, shoulders, lats simultaneously.", muscles: ["Core", "Chest", "Lats", "Shoulders"], sets: "3x20 sec" },
+      { name: "KB Swing + Squat Combo", desc: "10 swings into 5 goblet squats, no rest. 3 rounds. This is the fat burning finisher.", muscles: ["Full Body", "Cardio"], sets: "3 rounds" }
+    ]
+  },
+  {
+    title: "SATURDAY - BURN + ABS",
+    time: "22-25 MIN",
+    focus: "Core, Abs, Conditioning, Obliques",
+    tag: "ABS + BURN",
+    exercises: [
+      { name: "KB Russian Twist", desc: "Sit at 45 degrees, rotate KB side to side. The oblique sculptor. Keep feet up for extra burn.", muscles: ["Obliques", "Transverse Abs", "Hip Flexors"], sets: "3x20 total" },
+      { name: "KB Suitcase Deadlift", desc: "KB beside one foot, deadlift to the side. This one carves the obliques from a different angle.", muscles: ["Obliques", "Glutes", "Lats"], sets: "3x10 each side" },
+      { name: "KB Swing Tabata", desc: "20 sec max swings, 10 sec rest. 8 rounds = 4 min. Best 4 minutes of fat burning you'll ever do.", muscles: ["Full Body", "Conditioning"], sets: "8 rounds (4 min)" },
+      { name: "KB Farmer Carry", desc: "Walk with KB by your side. Every muscle stabilizing. Grip, traps, obliques, calves, all working.", sets: "3x30 steps", muscles: ["Traps", "Obliques", "Forearms", "Core"] },
+      { name: "KB Getup Crunch", desc: "Lie flat, KB on chest, crunch up to seated. Not a sit-up. Slow and deliberate.", muscles: ["Upper Abs", "Hip Flexors", "Chest"], sets: "3x12" }
+    ]
+  },
+  {
+    title: "SUNDAY - FULL REST",
+    time: "0 MIN TRAINING",
+    focus: "Recovery, Growth, Repair",
+    tag: "REST DAY",
+    exercises: [
+      { name: "Eat Well", desc: "Today muscles are rebuilding. Get your protein in. Talk to your nutritionist about recovery nutrition.", muscles: ["Everything rebuilds today"], sets: "All day" },
+      { name: "Sleep 8 Hours", desc: "Growth hormone peaks during deep sleep. This is when you're literally getting bigger and leaner.", muscles: ["Full body recovery"], sets: "8 hours" },
+      { name: "Optional Light Walk", desc: "10-15 min easy stroll if you feel like it. Not required. Just don't sit all day.", muscles: ["Active recovery"], sets: "Optional" }
+    ]
+  }
+];
+
+let activeDay = 0;
+
+function showDay(index) {
+  activeDay = index;
+  const pills = document.querySelectorAll('.day-pill');
+  pills.forEach((p, i) => p.classList.toggle('active', i === index));
+
+  const w = workouts[index];
+  const html = `
+    <div class="workout-header">
+      <div class="workout-title">${w.title}</div>
+      <div class="workout-meta">
+        <div class="meta-chip highlight">${w.time}</div>
+        <div class="meta-chip">${w.tag}</div>
+      </div>
+    </div>
+    <div style="padding:8px 20px; border-bottom:1px solid var(--border); background:rgba(255,255,255,0.02);">
+      <span style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;">Targets: </span>
+      <span style="font-size:11px;color:var(--text);">${w.focus}</span>
+    </div>
+    <div class="exercise-list">
+      ${w.exercises.map((ex, i) => `
+        <div class="exercise-item">
+          <div class="ex-num">${String(i+1).padStart(2,'0')}</div>
+          <div class="ex-info">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-desc">${ex.desc}</div>
+            <div class="ex-muscles">
+              ${ex.muscles.map(m => `<span class="muscle-tag">${m}</span>`).join('')}
+            </div>
+          </div>
+          <div class="ex-sets">
+            <div class="sets-val">${ex.sets.split('x')[0] || ex.sets}</div>
+            <div class="sets-label">${ex.sets.includes('x') ? ex.sets.split('x')[1] + ' reps' : ''}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('workout-display').innerHTML = html;
+}
+
+showDay(0);
+</script>
+</body>
+</html>
